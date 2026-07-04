@@ -8,6 +8,7 @@ export type Product = {
   arabic?: string;
   price: number;
   tagline: string;
+  image?: string;
 };
 
 export type CartItem = {

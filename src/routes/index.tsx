@@ -3,6 +3,11 @@ import { CartButton } from "@/components/cart-button";
 import { CartSheet } from "@/components/cart-sheet";
 import { ProductCard } from "@/components/product-card";
 import { CONTACT_LINK, type Product } from "@/lib/cart-store";
+import maskImg from "@/assets/mask.png.asset.json";
+import rootedImg from "@/assets/rooted.png.asset.json";
+import beyondImg from "@/assets/beyond.png.asset.json";
+import journeyImg from "@/assets/journey.png.asset.json";
+import reminderImg from "@/assets/reminder.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -23,12 +28,12 @@ export const Route = createFileRoute("/")({
 });
 
 const PRODUCTS: Product[] = [
-  { id: "mask", name: "The Mask", arabic: "نَفْس", price: 55, tagline: "Refine your soul." },
-  { id: "rooted", name: "Rooted With Purpose", arabic: "جذور", price: 60, tagline: "Rooted in faith. Driven by purpose." },
-  { id: "beyond", name: "Beyond The Distractions", arabic: "تَركيز", price: 55, tagline: "Focus on what truly matters." },
-  { id: "journey", name: "The Journey Within", arabic: "رِحلة", price: 60, tagline: "The journey within is the real journey." },
-  { id: "reminder", name: "The Reminder", arabic: "ذِكرى", price: 55, tagline: "Check your nafs. Protect your heart." },
-  { id: "spine", name: "Spine Of Faith", arabic: "إيمان", price: 65, tagline: "Every design has a meaning." },
+  { id: "mask", name: "The Mask", arabic: "نَفْس", price: 55, tagline: "Refine your soul.", image: maskImg.url },
+  { id: "rooted", name: "Rooted With Purpose", arabic: "جذور", price: 60, tagline: "Rooted in faith. Driven by purpose.", image: rootedImg.url },
+  { id: "beyond", name: "Beyond The Distractions", arabic: "تَركيز", price: 55, tagline: "Focus on what truly matters.", image: beyondImg.url },
+  { id: "journey", name: "The Journey Within", arabic: "رِحلة", price: 60, tagline: "The journey within is the real journey.", image: journeyImg.url },
+  { id: "reminder", name: "The Reminder", arabic: "ذِكرى", price: 55, tagline: "Check your nafs. Protect your heart.", image: reminderImg.url },
+  { id: "spine", name: "Spine Of Faith", arabic: "إيمان", price: 65, tagline: "Every design has a meaning.", image: journeyImg.url },
 ];
 
 function Index() {

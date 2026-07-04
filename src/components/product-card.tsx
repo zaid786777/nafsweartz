@@ -19,16 +19,23 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
 
   return (
     <article className="group flex flex-col">
-      {/* Placeholder image — replace src later */}
+      {/* Product image */}
       <div className="relative aspect-[4/5] bg-[var(--card)] border border-[var(--gold)]/15 overflow-hidden">
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-[var(--gold)]/50">
-          <span className="font-display text-6xl">{product.arabic ?? "نَفْس"}</span>
-          <span className="text-[10px] tracking-luxury uppercase">Image {String(index + 1).padStart(2, "0")}</span>
-        </div>
-        <div className="absolute top-3 left-3 text-[10px] tracking-luxury uppercase text-muted-foreground">
+        {product.image ? (
+          <img
+            src={product.image}
+            alt={product.name}
+            className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
+          />
+        ) : (
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-[var(--gold)]/50">
+            <span className="font-display text-6xl">{product.arabic ?? "نَفْس"}</span>
+            <span className="text-[10px] tracking-luxury uppercase">Image {String(index + 1).padStart(2, "0")}</span>
+          </div>
+        )}
+        <div className="absolute top-3 left-3 text-[10px] tracking-luxury uppercase text-[var(--gold)]/80 mix-blend-difference">
           {String(index + 1).padStart(2, "0")}
         </div>
-        {/* Comment: <img src="/path-to-your-shirt.jpg" alt={product.name} className="absolute inset-0 h-full w-full object-cover" /> */}
       </div>
 
       <div className="pt-5 pb-2 flex items-start justify-between gap-4">

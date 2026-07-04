@@ -1,24 +1,148 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { CartButton } from "@/components/cart-button";
+import { CartSheet } from "@/components/cart-sheet";
+import { ProductCard } from "@/components/product-card";
+import { CONTACT_LINK, type Product } from "@/lib/cart-store";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "NAFS — Refine Your Soul. Elevate Your Purpose." },
+      {
+        name: "description",
+        content:
+          "NAFS is a premium clothing brand rooted in faith and purpose. Minimal, timeless, meaningful pieces made to remind.",
+      },
+      { property: "og:title", content: "NAFS — Refine Your Soul" },
+      { property: "og:description", content: "Premium purpose-driven apparel. Made to remind." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const PRODUCTS: Product[] = [
+  { id: "mask", name: "The Mask", arabic: "نَفْس", price: 55, tagline: "Refine your soul." },
+  { id: "rooted", name: "Rooted With Purpose", arabic: "جذور", price: 60, tagline: "Rooted in faith. Driven by purpose." },
+  { id: "beyond", name: "Beyond The Distractions", arabic: "تَركيز", price: 55, tagline: "Focus on what truly matters." },
+  { id: "journey", name: "The Journey Within", arabic: "رِحلة", price: 60, tagline: "The journey within is the real journey." },
+  { id: "reminder", name: "The Reminder", arabic: "ذِكرى", price: 55, tagline: "Check your nafs. Protect your heart." },
+  { id: "spine", name: "Spine Of Faith", arabic: "إيمان", price: 65, tagline: "Every design has a meaning." },
+];
+
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background text-foreground">
+      <CartButton />
+      <CartSheet />
+
+      {/* Top bar */}
+      <header className="border-b border-[var(--gold)]/15">
+        <div className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+          <div className="flex items-baseline gap-3">
+            <span className="font-display text-3xl text-[var(--gold)]">نَفْس</span>
+            <span className="text-xs tracking-luxury uppercase text-muted-foreground hidden sm:inline">
+              Est. 2026
+            </span>
+          </div>
+          <nav className="hidden md:flex gap-8 text-[11px] tracking-luxury uppercase text-muted-foreground">
+            <a href="#collection" className="hover:text-[var(--gold)] transition">Collection</a>
+            <a href="#about" className="hover:text-[var(--gold)] transition">About</a>
+            <a href={CONTACT_LINK} target="_blank" rel="noreferrer" className="hover:text-[var(--gold)] transition">Contact</a>
+          </nav>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 py-24 md:py-40 text-center">
+          <p className="text-[11px] tracking-luxury uppercase text-[var(--gold)] mb-8">
+            ✦ The NAFS Collection ✦
+          </p>
+          <h1 className="font-display text-6xl md:text-8xl lg:text-9xl leading-[0.95]">
+            Refine Your Soul.
+            <br />
+            <span className="text-[var(--gold)] italic">Elevate</span> Your Purpose.
+          </h1>
+          <p className="mt-10 max-w-xl mx-auto text-sm text-muted-foreground leading-relaxed">
+            Each piece is a reminder to know your nafs, refine your soul, and live for a greater purpose.
+            This isn't just merch — it's a movement.
+          </p>
+          <div className="mt-12 flex items-center justify-center gap-6 text-[10px] tracking-luxury uppercase text-muted-foreground">
+            <span>240 GSM</span>
+            <span className="text-[var(--gold)]">✦</span>
+            <span>100% Cotton</span>
+            <span className="text-[var(--gold)]">✦</span>
+            <span>Made To Remind</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Product grid */}
+      <section id="collection" className="border-t border-[var(--gold)]/15">
+        <div className="max-w-7xl mx-auto px-6 py-20 md:py-28">
+          <div className="flex items-end justify-between mb-14">
+            <div>
+              <p className="text-[11px] tracking-luxury uppercase text-[var(--gold)] mb-3">The Collection</p>
+              <h2 className="font-display text-4xl md:text-5xl">Pieces made to remind.</h2>
+            </div>
+            <p className="hidden md:block text-xs text-muted-foreground max-w-xs text-right">
+              Select a size. Every order is confirmed personally over WhatsApp.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
+            {PRODUCTS.map((p, i) => (
+              <ProductCard key={p.id} product={p} index={i} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About */}
+      <section id="about" className="border-t border-[var(--gold)]/15 bg-[var(--card)]">
+        <div className="max-w-4xl mx-auto px-6 py-24 md:py-32 text-center">
+          <p className="text-[11px] tracking-luxury uppercase text-[var(--gold)] mb-6">About NAFS</p>
+          <h2 className="font-display text-4xl md:text-5xl leading-tight">
+            Nafs <span className="italic text-[var(--gold)]">(نَفْس)</span> is the soul, the self, the inner being.
+          </h2>
+          <p className="mt-8 text-sm md:text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+            At NAFS, we design more than merch — we create reminders for the soul.
+            For the days you forget, and the days you rise.
+          </p>
+
+          <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-10 text-[10px] tracking-luxury uppercase text-muted-foreground">
+            {[
+              ["Faith", "Inspired Design"],
+              ["Purpose", "Driven Brand"],
+              ["Made", "To Remind You"],
+              ["Timeless", "Aesthetic"],
+            ].map(([a, b]) => (
+              <div key={a} className="flex flex-col items-center gap-2">
+                <span className="text-[var(--gold)] text-lg">✦</span>
+                <span>{a}</span>
+                <span className="text-muted-foreground/70">{b}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-[var(--gold)]/15">
+        <div className="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-baseline gap-3">
+            <span className="font-display text-2xl text-[var(--gold)]">نَفْس</span>
+            <span className="text-[10px] tracking-luxury uppercase text-muted-foreground">
+              Know Your Nafs · Refine Your Soul · Elevate Your Purpose
+            </span>
+          </div>
+          <p className="text-[10px] tracking-luxury uppercase text-muted-foreground">
+            © {new Date().getFullYear()} NAFS
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }

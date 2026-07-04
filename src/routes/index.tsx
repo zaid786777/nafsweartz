@@ -3,6 +3,11 @@ import { CartButton } from "@/components/cart-button";
 import { CartSheet } from "@/components/cart-sheet";
 import { ProductCard } from "@/components/product-card";
 import { CONTACT_LINK, type Product } from "@/lib/cart-store";
+import maskImg from "@/assets/mask.png.asset.json";
+import rootedImg from "@/assets/rooted.png.asset.json";
+import beyondImg from "@/assets/beyond.png.asset.json";
+import journeyImg from "@/assets/journey.png.asset.json";
+import reminderImg from "@/assets/reminder.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({

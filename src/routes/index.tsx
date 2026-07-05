@@ -25,7 +25,7 @@ export const Route = createFileRoute("/")({
 });
 
 const PRODUCTS: Product[] = [
-  { id: "mask", name: "The Mask", arabic: "نَفْس", price: 55, tagline: "Refine your soul." },
+  { id: "mask", name: "The Mask", arabic: "نَفْس", price: 55, tagline: "Refine your soul.", front: maskFront.url, back: maskBack.url },
   { id: "rooted", name: "Rooted With Purpose", arabic: "جذور", price: 60, tagline: "Rooted in faith. Driven by purpose." },
   { id: "beyond", name: "Beyond The Distractions", arabic: "تَركيز", price: 55, tagline: "Focus on what truly matters." },
   { id: "journey", name: "The Journey Within", arabic: "رِحلة", price: 60, tagline: "The journey within is the real journey." },

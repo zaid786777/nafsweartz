@@ -5,6 +5,12 @@ import { ProductCard } from "@/components/product-card";
 import { CONTACT_LINK, type Product } from "@/lib/cart-store";
 import maskFront from "@/assets/the_mask_front.jpg.asset.json";
 import maskBack from "@/assets/the_mask_back.jpg.asset.json";
+import journeyFront from "@/assets/journey_front.jpg.asset.json";
+import journeyBack from "@/assets/journey_back.jpg.asset.json";
+import rootedFront from "@/assets/rooted_front.jpg.asset.json";
+import rootedBack from "@/assets/rooted_back.jpg.asset.json";
+import tzFront from "@/assets/tz_front.jpg.asset.json";
+import tzBack from "@/assets/tz_back.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({

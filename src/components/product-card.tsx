@@ -4,7 +4,14 @@ import { useCart, type Product, type Size } from "@/lib/cart-store";
 
 const SIZES: Size[] = ["S", "M", "L", "XL"];
 
-function Placeholder({ product, label }: { product: Product; label: string }) {
+function Placeholder({ product, label, src }: { product: Product; label: string; src?: string }) {
+  if (src) {
+    return (
+      <div className="relative w-full h-full bg-[var(--card)] border border-[var(--gold)]/15 overflow-hidden">
+        <img src={src} alt={`${product.name} — ${label}`} className="w-full h-full object-cover" />
+      </div>
+    );
+  }
   return (
     <div className="relative w-full h-full bg-[var(--card)] border border-[var(--gold)]/15 flex flex-col items-center justify-center gap-3 text-[var(--gold)]/50">
       <span className="font-display text-6xl md:text-7xl">{product.arabic ?? "نَفْس"}</span>
@@ -38,7 +45,7 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
           className="relative aspect-[4/5] overflow-hidden text-left"
           aria-label={`View ${product.name} details`}
         >
-          <Placeholder product={product} label={`Image ${String(index + 1).padStart(2, "0")}`} />
+          <Placeholder product={product} label={`Image ${String(index + 1).padStart(2, "0")}`} src={product.front ?? product.image} />
           <div className="absolute top-3 left-3 text-[10px] tracking-luxury uppercase text-[var(--gold)]/80">
             {String(index + 1).padStart(2, "0")}
           </div>
@@ -88,10 +95,10 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
           <DialogTitle className="sr-only">{product.name}</DialogTitle>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="aspect-[4/5]">
-              <Placeholder product={product} label="Front View" />
+              <Placeholder product={product} label="Front View" src={product.front} />
             </div>
             <div className="aspect-[4/5]">
-              <Placeholder product={product} label="Back View" />
+              <Placeholder product={product} label="Back View" src={product.back} />
             </div>
           </div>
           <div className="pt-4 border-t border-[var(--gold)]/15 flex items-end justify-between gap-4">

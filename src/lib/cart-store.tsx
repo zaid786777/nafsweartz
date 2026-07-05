@@ -9,6 +9,8 @@ export type Product = {
   price: number;
   tagline: string;
   image?: string;
+  front?: string;
+  back?: string;
 };
 
 export type CartItem = {

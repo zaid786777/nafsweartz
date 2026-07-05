@@ -4,7 +4,14 @@ import { useCart, type Product, type Size } from "@/lib/cart-store";
 
 const SIZES: Size[] = ["S", "M", "L", "XL"];
 
-function Placeholder({ product, label }: { product: Product; label: string }) {
+function Placeholder({ product, label, src }: { product: Product; label: string; src?: string }) {
+  if (src) {
+    return (
+      <div className="relative w-full h-full bg-[var(--card)] border border-[var(--gold)]/15 overflow-hidden">
+        <img src={src} alt={`${product.name} — ${label}`} className="w-full h-full object-cover" />
+      </div>
+    );
+  }
   return (
     <div className="relative w-full h-full bg-[var(--card)] border border-[var(--gold)]/15 flex flex-col items-center justify-center gap-3 text-[var(--gold)]/50">
       <span className="font-display text-6xl md:text-7xl">{product.arabic ?? "نَفْس"}</span>

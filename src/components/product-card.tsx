@@ -45,7 +45,7 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
           className="relative aspect-[4/5] overflow-hidden text-left"
           aria-label={`View ${product.name} details`}
         >
-          <Placeholder product={product} label={`Image ${String(index + 1).padStart(2, "0")}`} />
+          <Placeholder product={product} label={`Image ${String(index + 1).padStart(2, "0")}`} src={product.front ?? product.image} />
           <div className="absolute top-3 left-3 text-[10px] tracking-luxury uppercase text-[var(--gold)]/80">
             {String(index + 1).padStart(2, "0")}
           </div>

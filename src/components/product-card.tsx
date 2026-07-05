@@ -95,10 +95,10 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
           <DialogTitle className="sr-only">{product.name}</DialogTitle>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="aspect-[4/5]">
-              <Placeholder product={product} label="Front View" />
+              <Placeholder product={product} label="Front View" src={product.front} />
             </div>
             <div className="aspect-[4/5]">
-              <Placeholder product={product} label="Back View" />
+              <Placeholder product={product} label="Back View" src={product.back} />
             </div>
           </div>
           <div className="pt-4 border-t border-[var(--gold)]/15 flex items-end justify-between gap-4">

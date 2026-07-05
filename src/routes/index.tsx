@@ -32,12 +32,12 @@ export const Route = createFileRoute("/")({
 
 const PRODUCTS: Product[] = [
   { id: "mask", name: "The Mask", arabic: "نَفْس", price: 55, tagline: "Refine your soul.", front: maskFront.url, back: maskBack.url },
-  { id: "rooted", name: "Rooted With Purpose", arabic: "جذور", price: 60, tagline: "Rooted in faith. Driven by purpose." },
+  { id: "rooted", name: "Rooted With Purpose", arabic: "جذور", price: 60, tagline: "Rooted in faith. Driven by purpose.", front: rootedFront.url, back: rootedBack.url },
   { id: "beyond", name: "Beyond The Distractions", arabic: "تَركيز", price: 55, tagline: "Focus on what truly matters." },
-  { id: "journey", name: "The Journey Within", arabic: "رِحلة", price: 60, tagline: "The journey within is the real journey." },
+  { id: "journey", name: "The Journey Within", arabic: "رِحلة", price: 60, tagline: "The journey within is the real journey.", front: journeyFront.url, back: journeyBack.url },
   { id: "reminder", name: "The Reminder", arabic: "ذِكرى", price: 55, tagline: "Check your nafs. Protect your heart." },
   { id: "spine", name: "Spine Of Faith", arabic: "إيمان", price: 65, tagline: "Every design has a meaning." },
-  { id: "x1", name: "XXXXXXX", arabic: "سِرّ", price: 55, tagline: "Coming soon." },
+  { id: "x1", name: "Homeland", arabic: "وَطَن", price: 55, tagline: "6.3690° S, 34.8888° E — Tanzania.", front: tzFront.url, back: tzBack.url },
   { id: "x2", name: "XXXXXXX", arabic: "نُور", price: 60, tagline: "Coming soon." },
   { id: "x3", name: "XXXXXXX", arabic: "صَبْر", price: 65, tagline: "Coming soon." },
 ];

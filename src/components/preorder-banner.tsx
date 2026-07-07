@@ -7,8 +7,11 @@ const TARGET_ISO = "2026-07-09T12:00:00Z";
 const TARGET_MS = new Date(TARGET_ISO).getTime();
 
 function useCountdown(target: number) {
-  const [now, setNow] = useState(() => Date.now());
+  // Start at target so SSR and first client render match (diff = 0),
+  // then tick once mounted to avoid a hydration mismatch.
+  const [now, setNow] = useState(target);
   useEffect(() => {
+    setNow(Date.now());
     const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);
   }, []);
@@ -17,7 +20,7 @@ function useCountdown(target: number) {
   const hours = Math.floor((diff % 86_400_000) / 3_600_000);
   const minutes = Math.floor((diff % 3_600_000) / 60_000);
   const seconds = Math.floor((diff % 60_000) / 1000);
-  return { days, hours, minutes, seconds, done: diff === 0 };
+  return { days, hours, minutes, seconds, done: diff === 0 && now !== target };
 }
 
 function Unit({ value, label }: { value: number; label: string }) {

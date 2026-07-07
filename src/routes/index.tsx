@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CartButton } from "@/components/cart-button";
 import { CartSheet } from "@/components/cart-sheet";
 import { ProductCard } from "@/components/product-card";
+import { PreorderBanner } from "@/components/preorder-banner";
 import { CONTACT_LINK, type Product } from "@/lib/cart-store";
 import maskFront from "@/assets/the_mask_front.jpg.asset.json";
 import maskBack from "@/assets/the_mask_back.jpg.asset.json";
@@ -57,6 +58,9 @@ function Index() {
     <div className="min-h-screen bg-background text-foreground">
       <CartButton />
       <CartSheet />
+      <PreorderBanner />
+
+
 
       {/* Top bar */}
       <header className="border-b border-[var(--gold)]/15">

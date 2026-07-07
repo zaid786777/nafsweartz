@@ -58,6 +58,9 @@ function Index() {
     <div className="min-h-screen bg-background text-foreground">
       <CartButton />
       <CartSheet />
+      <PreorderBanner />
+
+
 
       {/* Top bar */}
       <header className="border-b border-[var(--gold)]/15">

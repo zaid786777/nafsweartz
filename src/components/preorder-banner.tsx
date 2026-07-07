@@ -72,6 +72,12 @@ export function PreorderBanner() {
             Please do not hit checkout — this site is still incomplete. No orders will be processed.
           </p>
         </div>
+
+        <div className="mt-2 inline-block bg-[var(--gold)]/10 border border-[var(--gold)]/30 px-4 py-2">
+          <p className="text-xs md:text-sm text-[var(--gold-soft)] tracking-wide">
+            Support us throughout our journey so we can keep creating new designs.
+          </p>
+        </div>
       </div>
     </div>
   );

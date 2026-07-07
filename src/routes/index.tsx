@@ -5,8 +5,10 @@ import { ProductCard } from "@/components/product-card";
 import { CONTACT_LINK, type Product } from "@/lib/cart-store";
 import maskFront from "@/assets/the_mask_front.jpg.asset.json";
 import maskBack from "@/assets/the_mask_back.jpg.asset.json";
-import journeyFront from "@/assets/the_journey_within_v2_front.jpg.asset.json";
-import journeyBack from "@/assets/the_journey_within_v2_back.jpg.asset.json";
+import journeyFront from "@/assets/journey_v1_front.jpg.asset.json";
+import journeyBack from "@/assets/journey_v1_back.jpg.asset.json";
+import journeyV2Front from "@/assets/the_journey_within_v2_front.jpg.asset.json";
+import journeyV2Back from "@/assets/the_journey_within_v2_back.jpg.asset.json";
 import rootedFront from "@/assets/rooted_front.jpg.asset.json";
 import rootedBack from "@/assets/rooted_back.jpg.asset.json";
 import tzFront from "@/assets/tz_front.jpg.asset.json";
@@ -47,7 +49,7 @@ const PRODUCTS: Product[] = [
   { id: "cover", name: "Cover Your Nafs", arabic: "سِتْر", price: 85, tagline: "Refine your soul. Elevate your purpose.", front: coverFront.url, back: coverBack.url },
   { id: "x1", name: "Homeland", arabic: "وَطَن", price: 55, tagline: "6.3690° S, 34.8888° E — Tanzania.", front: tzFront.url, back: tzBack.url },
   { id: "soul", name: "Soul Over Hype", arabic: "لِلْأَخِرة", price: 60, tagline: "Not for the world. For the hereafter.", front: soulFront.url, back: soulBack.url },
-  { id: "spine", name: "Spine Of Faith", arabic: "إيمان", price: 65, tagline: "Every design has a meaning." },
+  { id: "journey-v2", name: "The Journey Within V2", arabic: "رِحلة", price: 65, tagline: "The journey within is the real journey.", front: journeyV2Front.url, back: journeyV2Back.url },
 ];
 
 function Index() {

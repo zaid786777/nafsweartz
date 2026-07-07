@@ -84,10 +84,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "NAFS — premium purpose-driven apparel. Minimal, timeless, meaningful pieces made to remind.",
       },
-      { property: "og:title", content: "NAFS — Refine Your Soul" },
-      { property: "og:description", content: "Premium purpose-driven apparel. Made to remind." },
+      { property: "og:title", content: "NAFS — Refine Your Soul. Elevate Your Purpose." },
+      { property: "og:description", content: "NAFS is a premium clothing brand rooted in faith and purpose. Minimal, timeless, meaningful pieces made to remind." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "NAFS — Refine Your Soul. Elevate Your Purpose." },
+      { name: "description", content: "NAFS is a premium clothing brand rooted in faith and purpose. Minimal, timeless, meaningful pieces made to remind." },
+      { name: "twitter:description", content: "NAFS is a premium clothing brand rooted in faith and purpose. Minimal, timeless, meaningful pieces made to remind." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/k6lB2tcpJtfv6gpOPCJQvyVrmoB2/social-images/social-1783443808293-Screenshot_2026-05-31_130507.webp" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/k6lB2tcpJtfv6gpOPCJQvyVrmoB2/social-images/social-1783443808293-Screenshot_2026-05-31_130507.webp" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },

@@ -7,8 +7,11 @@ const TARGET_ISO = "2026-07-09T12:00:00Z";
 const TARGET_MS = new Date(TARGET_ISO).getTime();
 
 function useCountdown(target: number) {
-  const [now, setNow] = useState(() => Date.now());
+  // Start at target so SSR and first client render match (diff = 0),
+  // then tick once mounted to avoid a hydration mismatch.
+  const [now, setNow] = useState(target);
   useEffect(() => {
+    setNow(Date.now());
     const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);
   }, []);
@@ -17,7 +20,7 @@ function useCountdown(target: number) {
   const hours = Math.floor((diff % 86_400_000) / 3_600_000);
   const minutes = Math.floor((diff % 3_600_000) / 60_000);
   const seconds = Math.floor((diff % 60_000) / 1000);
-  return { days, hours, minutes, seconds, done: diff === 0 };
+  return { days, hours, minutes, seconds, done: diff === 0 && now !== target };
 }
 
 function Unit({ value, label }: { value: number; label: string }) {
@@ -67,6 +70,12 @@ export function PreorderBanner() {
           <AlertTriangle className="h-3.5 w-3.5 text-[var(--gold)] mt-0.5 md:mt-0 flex-shrink-0" strokeWidth={2} />
           <p className="text-[10px] md:text-[11px] tracking-wide uppercase text-muted-foreground">
             Please do not hit checkout — this site is still incomplete. No orders will be processed.
+          </p>
+        </div>
+
+        <div className="mt-2 inline-block bg-[var(--gold)]/10 border border-[var(--gold)]/30 px-4 py-2">
+          <p className="text-xs md:text-sm text-[var(--gold-soft)] tracking-wide">
+            Support us throughout our journey so we can keep creating new designs.
           </p>
         </div>
       </div>

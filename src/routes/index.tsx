@@ -75,6 +75,7 @@ function Index() {
           <nav className="hidden md:flex gap-8 text-[11px] tracking-luxury uppercase text-muted-foreground">
             <a href="#collection" className="hover:text-[var(--gold)] transition">Collection</a>
             <a href="#about" className="hover:text-[var(--gold)] transition">About</a>
+            <a href="#faq" className="hover:text-[var(--gold)] transition">FAQ</a>
             <a href={CONTACT_LINK} target="_blank" rel="noreferrer" className="hover:text-[var(--gold)] transition">Contact</a>
           </nav>
         </div>

@@ -91,9 +91,9 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
       </article>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-4xl bg-background border-[var(--gold)]/20 text-foreground">
+        <DialogContent className="max-w-[95vw] md:max-w-4xl max-h-[90vh] overflow-y-auto p-4 md:p-6 bg-background border-[var(--gold)]/20 text-foreground">
           <DialogTitle className="sr-only">{product.name}</DialogTitle>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mt-6 md:mt-0">
             <div className="aspect-[4/5]">
               <Placeholder product={product} label="Front View" src={product.front} />
             </div>

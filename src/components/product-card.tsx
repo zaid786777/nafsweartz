@@ -67,7 +67,12 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
           </span>
         </div>
 
-        <div className={`mt-4 flex gap-1.5 transition ${shake ? "animate-pulse" : ""}`}>
+        <div className="mt-4 flex items-center justify-between">
+          <span className="text-[10px] tracking-luxury uppercase text-muted-foreground">Select Size</span>
+          <SizeGuide />
+        </div>
+
+        <div className={`mt-2 flex gap-1.5 transition ${shake ? "animate-pulse" : ""}`}>
           {SIZES.map((s) => (
             <button
               key={s}

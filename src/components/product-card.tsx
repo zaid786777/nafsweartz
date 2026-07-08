@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { SizeGuide } from "@/components/size-guide";
 import { useCart, type Product, type Size } from "@/lib/cart-store";
 
 const SIZES: Size[] = ["S", "M", "L", "XL"];

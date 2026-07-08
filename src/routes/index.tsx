@@ -3,6 +3,7 @@ import { CartButton } from "@/components/cart-button";
 import { CartSheet } from "@/components/cart-sheet";
 import { ProductCard } from "@/components/product-card";
 import { PreorderBanner } from "@/components/preorder-banner";
+import { FaqSection } from "@/components/faq-section";
 import { CONTACT_LINK, type Product } from "@/lib/cart-store";
 import maskFront from "@/assets/the_mask_front.jpg.asset.json";
 import maskBack from "@/assets/the_mask_back.jpg.asset.json";
@@ -74,6 +75,7 @@ function Index() {
           <nav className="hidden md:flex gap-8 text-[11px] tracking-luxury uppercase text-muted-foreground">
             <a href="#collection" className="hover:text-[var(--gold)] transition">Collection</a>
             <a href="#about" className="hover:text-[var(--gold)] transition">About</a>
+            <a href="#faq" className="hover:text-[var(--gold)] transition">FAQ</a>
             <a href={CONTACT_LINK} target="_blank" rel="noreferrer" className="hover:text-[var(--gold)] transition">Contact</a>
           </nav>
         </div>
@@ -153,6 +155,8 @@ function Index() {
           </div>
         </div>
       </section>
+
+      <FaqSection />
 
       {/* Footer */}
       <footer className="border-t border-[var(--gold)]/15">

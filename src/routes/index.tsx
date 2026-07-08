@@ -155,6 +155,8 @@ function Index() {
         </div>
       </section>
 
+      <FaqSection />
+
       {/* Footer */}
       <footer className="border-t border-[var(--gold)]/15">
         <div className="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-4">

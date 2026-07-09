@@ -1,20 +1,35 @@
-import { Minus, Plus, X, MessageCircle } from "lucide-react";
+import { useState } from "react";
+import { Minus, Plus, X, MessageCircle, Instagram, Check, Copy } from "lucide-react";
 import {
   Sheet,
   SheetContent,
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { useCart, buildOrderMessage, CONTACT_LINK } from "@/lib/cart-store";
+import { useCart, buildOrderMessage, CONTACT_LINK, INSTAGRAM_DM_LINK, INSTAGRAM_HANDLE } from "@/lib/cart-store";
 
 export function CartSheet() {
   const { items, total, open, setOpen, setQty, remove } = useCart();
+  const [copied, setCopied] = useState(false);
 
-  const handleCheckout = () => {
+  const handleWhatsApp = () => {
     if (items.length === 0) return;
     const msg = buildOrderMessage(items, total);
     const url = `${CONTACT_LINK}${CONTACT_LINK.includes("?") ? "&" : "?"}text=${encodeURIComponent(msg)}`;
     window.open(url, "_blank", "noopener,noreferrer");
+  };
+
+  const handleInstagram = async () => {
+    if (items.length === 0) return;
+    const msg = buildOrderMessage(items, total);
+    try {
+      await navigator.clipboard.writeText(msg);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // Clipboard may be blocked; still open DM.
+    }
+    window.open(INSTAGRAM_DM_LINK, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -95,13 +110,34 @@ export function CartSheet() {
             <span className="font-display text-3xl text-[var(--gold)]">${total.toFixed(2)}</span>
           </div>
           <button
-            onClick={handleCheckout}
+            onClick={handleWhatsApp}
             disabled={items.length === 0}
             className="w-full flex items-center justify-center gap-3 bg-[var(--gold)] text-background py-4 text-xs tracking-luxury uppercase font-medium transition hover:bg-[var(--gold-soft)] disabled:opacity-30 disabled:cursor-not-allowed"
           >
             <MessageCircle className="h-4 w-4" strokeWidth={1.75} />
             Checkout via WhatsApp
           </button>
+          <button
+            onClick={handleInstagram}
+            disabled={items.length === 0}
+            className="w-full flex items-center justify-center gap-3 border border-[var(--gold)]/40 text-[var(--gold)] py-4 text-xs tracking-luxury uppercase font-medium transition hover:bg-[var(--gold)]/10 disabled:opacity-30 disabled:cursor-not-allowed"
+          >
+            {copied ? (
+              <>
+                <Check className="h-4 w-4" strokeWidth={1.75} />
+                Copied — Paste in DM
+              </>
+            ) : (
+              <>
+                <Instagram className="h-4 w-4" strokeWidth={1.75} />
+                Checkout via Instagram DM
+              </>
+            )}
+          </button>
+          <p className="text-[10px] text-center text-muted-foreground tracking-wide flex items-center justify-center gap-1.5">
+            <Copy className="h-2.5 w-2.5" />
+            Instagram: order copied to clipboard, opens @{INSTAGRAM_HANDLE}
+          </p>
           <p className="text-[10px] text-center text-muted-foreground tracking-wide">
             No cards. Direct message. Handled personally.
           </p>

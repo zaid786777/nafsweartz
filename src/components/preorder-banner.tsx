@@ -3,7 +3,7 @@ import { AlertTriangle } from "lucide-react";
 
 // Fixed global target — pre-orders open 2 days from launch.
 // Update this ISO string to shift the countdown.
-const TARGET_ISO = "2026-07-09T12:00:00Z";
+const TARGET_ISO = "2026-07-12T12:00:00Z";
 const TARGET_MS = new Date(TARGET_ISO).getTime();
 
 function useCountdown(target: number) {

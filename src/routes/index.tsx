@@ -167,9 +167,14 @@ function Index() {
               Know Your Nafs · Refine Your Soul · Elevate Your Purpose
             </span>
           </div>
-          <p className="text-[10px] tracking-luxury uppercase text-muted-foreground">
-            © {new Date().getFullYear()} NAFS
-          </p>
+          <div className="flex flex-col md:items-end items-center gap-1">
+            <p className="text-[10px] tracking-luxury uppercase text-[var(--gold)]/80">
+              Ships Worldwide · From Tanzania
+            </p>
+            <p className="text-[10px] tracking-luxury uppercase text-muted-foreground">
+              © {new Date().getFullYear()} NAFS
+            </p>
+          </div>
         </div>
       </footer>
     </div>

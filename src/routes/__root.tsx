@@ -77,6 +77,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
+      { name: "google-site-verification", content: "lXXEAOIR1UF6_c--Ru-3xk2XfpbdB9DWfplO65HNrv4" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "NAFS — Refine Your Soul. Elevate Your Purpose." },
       {

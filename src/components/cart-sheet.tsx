@@ -10,12 +10,26 @@ import { useCart, buildOrderMessage, CONTACT_LINK, INSTAGRAM_DM_LINK, INSTAGRAM_
 
 export function CartSheet() {
   const { items, total, open, setOpen, setQty, remove } = useCart();
+  const [copied, setCopied] = useState(false);
 
-  const handleCheckout = () => {
+  const handleWhatsApp = () => {
     if (items.length === 0) return;
     const msg = buildOrderMessage(items, total);
     const url = `${CONTACT_LINK}${CONTACT_LINK.includes("?") ? "&" : "?"}text=${encodeURIComponent(msg)}`;
     window.open(url, "_blank", "noopener,noreferrer");
+  };
+
+  const handleInstagram = async () => {
+    if (items.length === 0) return;
+    const msg = buildOrderMessage(items, total);
+    try {
+      await navigator.clipboard.writeText(msg);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // Clipboard may be blocked; still open DM.
+    }
+    window.open(INSTAGRAM_DM_LINK, "_blank", "noopener,noreferrer");
   };
 
   return (

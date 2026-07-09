@@ -72,8 +72,10 @@ export function useCart() {
   return ctx;
 }
 
-// Change this to your real WhatsApp link or Instagram DM link.
+// Change this to your real WhatsApp link or Instagram DM handle.
 export const CONTACT_LINK = "https://wa.me/255000000000";
+export const INSTAGRAM_HANDLE = "nafsofficial._2026";
+export const INSTAGRAM_DM_LINK = `https://ig.me/m/${INSTAGRAM_HANDLE}`;
 export const BRAND_NAME = "nafs";
 
 export function buildOrderMessage(items: CartItem[], total: number) {

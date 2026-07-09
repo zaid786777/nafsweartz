@@ -50,7 +50,15 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
           <div className="absolute top-3 left-3 text-[10px] tracking-luxury uppercase text-[var(--gold)]/80">
             {String(index + 1).padStart(2, "0")}
           </div>
-          <div className="absolute inset-0 flex items-end justify-center pb-4 opacity-0 group-hover:opacity-100 transition">
+          {/* Mobile: always-visible tap hint. Desktop: reveals on hover. */}
+          <div className="absolute top-3 right-3 md:hidden flex items-center gap-1.5 text-[9px] tracking-luxury uppercase text-[var(--gold)] bg-background/80 backdrop-blur-sm px-2 py-1 border border-[var(--gold)]/40 animate-pulse">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M9 11V6a2 2 0 0 1 4 0v6" />
+              <path d="M9 11H7a2 2 0 0 0-2 2v2a7 7 0 0 0 14 0v-4a2 2 0 0 0-4 0" />
+            </svg>
+            Tap
+          </div>
+          <div className="absolute inset-0 hidden md:flex items-end justify-center pb-4 opacity-0 group-hover:opacity-100 transition">
             <span className="text-[10px] tracking-luxury uppercase text-[var(--gold)] bg-background/70 px-3 py-1.5 border border-[var(--gold)]/30">
               View Front & Back
             </span>

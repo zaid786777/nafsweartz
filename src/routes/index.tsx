@@ -119,6 +119,11 @@ function Index() {
             </p>
           </div>
 
+          <p className="md:hidden text-[10px] tracking-luxury uppercase text-[var(--gold)]/80 text-center mb-8">
+            ✦ Tap any piece to view front & back ✦
+          </p>
+
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
             {PRODUCTS.map((p, i) => (
               <ProductCard key={p.id} product={p} index={i} />

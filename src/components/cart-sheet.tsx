@@ -1,11 +1,12 @@
-import { Minus, Plus, X, MessageCircle } from "lucide-react";
+import { useState } from "react";
+import { Minus, Plus, X, MessageCircle, Instagram, Check, Copy } from "lucide-react";
 import {
   Sheet,
   SheetContent,
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { useCart, buildOrderMessage, CONTACT_LINK } from "@/lib/cart-store";
+import { useCart, buildOrderMessage, CONTACT_LINK, INSTAGRAM_DM_LINK, INSTAGRAM_HANDLE } from "@/lib/cart-store";
 
 export function CartSheet() {
   const { items, total, open, setOpen, setQty, remove } = useCart();

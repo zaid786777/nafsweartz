@@ -23,14 +23,29 @@ export function CartSheet() {
   const handleInstagram = async () => {
     if (items.length === 0) return;
     const msg = buildOrderMessage(items, total);
+    let copiedOk = false;
     try {
       await navigator.clipboard.writeText(msg);
+      copiedOk = true;
+    } catch {
+      // Clipboard may be blocked (older browsers / insecure context).
+    }
+    if (copiedOk) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
-    } catch {
-      // Clipboard may be blocked; still open DM.
+      toast.success("Order details copied to clipboard!", {
+        description: `Paste it into our DMs @${INSTAGRAM_HANDLE} to complete your order.`,
+        duration: 4000,
+      });
+    } else {
+      toast.error("Couldn't auto-copy your order", {
+        description: "Please copy it manually from the cart and paste into our DMs.",
+        duration: 4000,
+      });
     }
-    window.open(INSTAGRAM_DM_LINK, "_blank", "noopener,noreferrer");
+    setTimeout(() => {
+      window.open(INSTAGRAM_DM_LINK, "_blank", "noopener,noreferrer");
+    }, 1000);
   };
 
   return (
